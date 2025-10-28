@@ -1,0 +1,39 @@
+﻿@model IEnumerable<BusinessLogic.Entities.ShoppingCart>
+
+<body>
+    <div class="cartItems">
+        @if (Model != null && Model.Any())
+        {
+            decimal total = 0;
+
+            @foreach (var cartItem in Model)
+            {
+                total += cartItem.Product.Price * cartItem.Quantity;
+
+                <div class="cartItem">
+                    <p><b>Товар</b><img src="@cartItem.Product.ImageUrl" class="orderDetailsImg" /></p>
+                    <p><b>Назва:</b> @cartItem.Product.Name</p>
+                    <p><b>Ціна:</b> @cartItem.Product.Price ₴</p>
+                    <p><b>Кількість:</b> @cartItem.Quantity</p>
+                    <p><b>Дата додавання:</b> @cartItem.AddedAt?.ToString("dd.MM.yyyy HH:mm")</p>
+                </div>
+            }
+
+            <hr />
+            <p><b>Загальна сума:</b> @total ₴</p>
+
+            <form asp-controller="Order" asp-action="MakeOrder" method="post">
+                @foreach (var cartItem in Model)
+                {
+                    <input type="hidden" name="productIds" value="@cartItem.ProductId" />
+                    <input type="hidden" name="quantities" value="@cartItem.Quantity" />
+                }
+                <button type="submit" class="editBtn">Оформити замовлення</button>
+            </form>
+        }
+        else
+        {
+            <p>Кошик порожній</p>
+        }
+    </div>
+</body>

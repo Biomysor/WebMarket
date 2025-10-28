@@ -1,0 +1,52 @@
+﻿@model IEnumerable<BusinessLogic.Entities.Order>
+
+<h2>Мої замовлення</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>У вас ще немає замовлень.</p>
+}
+else
+{
+    @foreach (var order in Model)
+    {
+        <div class="order-block">
+            <h4>Замовлення №@order.Id</h4>
+            <p><b>Дата:</b> @order.OrderDate</p>
+            <p><b>Адреса доставки:</b> @order.ShippingAddress</p>
+            <p><b>Оплата:</b> @order.PaymentMethod</p>
+            <p><b>Статус замовлення:</b> @order.OrderStatus</p>
+
+            <table class="table table-bordered mt-3">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Назва товару</th>
+                        <th>Кількість</th>
+                        <th>Ціна</th>
+                        <th>Сума</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in order.OrderDetails)
+                    {
+                        <tr>
+                            <td><img src="@detail.Product.ImageUrl" class="orderDetailsImg"/></td>
+                            <td>@detail.Product.Name</td>
+                            <td>@detail.Quantity</td>
+                            <td>@detail.Price ₴</td>
+                            <td>@(detail.Price * detail.Quantity) ₴</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <p class="fw-bold">
+                Загальна сума:
+                @order.OrderDetails.Sum(d => d.Price * d.Quantity) ₴
+            </p>
+            <hr />
+        </div>
+    }
+}

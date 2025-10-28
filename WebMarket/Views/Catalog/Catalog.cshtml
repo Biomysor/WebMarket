@@ -1,0 +1,45 @@
+﻿@model IEnumerable<BusinessLogic.Entities.Product>
+@{
+    var categories = ViewBag.Categories as IEnumerable<BusinessLogic.Entities.Category>;
+}
+<h1 class="catalogH1">Каталог товарів</h1>
+<form asp-action="SelectByFilter" method="get" class="form-group">
+    <select name="filter" class="form-control" onchange="this.form.submit()">
+        <option value="">-- Сортувати за ціною --</option>
+        <option value="price_desc">Від найдорожчих до найдешевших</option>
+        <option value="price_asc">Від найдешевших до найдорожчих</option>
+    </select>
+</form>
+<div class="catalogContainer">
+    @if (!Model.Any())
+    {
+        <p>Товару не знайдено</p>
+    }
+    @foreach (var product in Model)
+    {
+        <div class="catalogItem">
+            <img src="@product.ImageUrl" alt="@product.Name" class="catalogImg" />
+            <p>@product.Name</p>
+            <p>@product.Price ₴</p>
+            <a asp-controller="Catalog" asp-action="Details" asp-route-id="@product.Id" class="detailsBtn">Переглянути...</a>
+        </div>
+    }
+</div>
+
+<aside>
+    <nav>
+        <ul>
+            @foreach (var cat in categories)
+            {
+                <li>
+                    <a asp-controller="Catalog"
+                       asp-action="FilterByCategory"
+                       asp-route-id="@cat.Id"
+                       class="nav-link text-dark">
+                        @cat.Name
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+</aside>

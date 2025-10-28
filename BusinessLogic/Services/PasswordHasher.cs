@@ -1,0 +1,26 @@
+﻿using BusinessLogic.Entities;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace BusinessLogic.Services
+{
+    public static class PasswordHasher
+    {
+        public static string HashPassword(string password)
+        {
+            using (var sha256 = SHA256.Create())
+            {
+                var bytes = Encoding.UTF8.GetBytes(password);
+                var hash = sha256.ComputeHash(bytes);
+                return Convert.ToBase64String(hash);
+            }
+        }
+
+        public static bool IsCorrectPassword(User user, string password)
+        {
+            var passwordHash = HashPassword(password);
+            return passwordHash == user.PasswordHash;
+        }
+    }
+}
+

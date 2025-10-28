@@ -1,0 +1,89 @@
+﻿@model BusinessLogic.Entities.Product
+@{
+    //Layout = "_ProductDetailsLayout";
+}
+<div class="productDetails">
+    <img src="@Model.ImageUrl" alt="@Model.Name" class="productImage" />
+    <h2>@Model.Name</h2>
+    <p>@Model.Description</p>
+    <p><b>Ціна:</b> @Model.Price ₴</p>
+
+    <form asp-controller="Cart" asp-action="AddToCart" method="post">
+        <input type="hidden" name="productId" value="@Model.Id" />
+        <button type="submit" class="addToCartBtn">Додати в кошик</button>
+    </form>
+</div>
+<footer>
+    <div class="reviewsSection">
+        <h3>Відгуки</h3>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <form asp-controller="Review" asp-action="AddReview" method="post">
+                <input type="hidden" name="ProductId" value="@Model.Id" />
+
+                <label>Оцінка:</label>
+                <div class="rating">
+                    <input type="radio" id="star5" name="Rating" value="5" />
+                    <label for="star5">&#9733;</label>
+
+                    <input type="radio" id="star4" name="Rating" value="4" />
+                    <label for="star4">&#9733;</label>
+
+                    <input type="radio" id="star3" name="Rating" value="3" />
+                    <label for="star3">&#9733;</label>
+
+                    <input type="radio" id="star2" name="Rating" value="2" />
+                    <label for="star2">&#9733;</label>
+
+                    <input type="radio" id="star1" name="Rating" value="1" />
+                    <label for="star1">&#9733;</label>
+                </div>
+
+
+
+                <textarea name="ReviewText" class="form-control" placeholder="Ваш відгук"></textarea>
+                <button type="submit" class="addToCartBtn">Додати відгук</button>
+            </form>
+        }
+
+        else
+        {
+            <p>Щоб залишити відгук, <a asp-controller="Auth" asp-action="SignIn">увійдіть</a></p>
+        }
+        @if (Model.Reviews != null && Model.Reviews.Any())
+        {
+            @foreach (var review in Model.Reviews)
+            {
+                <div class="reviewItem">
+                    <strong>@review.User.Fname @review.User.Lname</strong>
+
+                    @if (review.Rating.HasValue)
+                    {
+                        <p>
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= review.Rating)
+                                {
+                                    <span class="star filled">&#9733;</span>
+                                }
+                                else
+                                {
+                                    <span class="star">&#9734;</span>
+                                }
+                            }
+                        </p>
+                    }
+
+                    <p>@review.Review1</p>
+                    <small>@review.CreatedAt?.ToString("dd.MM.yyyy")</small>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Поки що немає відгуків</p>
+        }
+    </div>
+</footer>
+
+

@@ -1,0 +1,15 @@
+﻿@model BusinessLogic.Entities.User
+@{
+}
+
+<body>
+    <div class="profile">
+        <h1>Профіль користувача</h1>
+        <p>@Model.Lname @Model.Fname</p>
+        <p>@Model.Address</p>
+        <p>@Model.Email</p>
+        <p>@Model.Phone</p>
+        <a asp-action="RedactProfile" class="editBtn">Редагувати профіль</a>
+    </div>
+
+</body>

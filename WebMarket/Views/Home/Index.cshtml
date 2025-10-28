@@ -1,0 +1,53 @@
+﻿@model IEnumerable<BusinessLogic.Entities.Product>
+@{
+    ViewData["Title"] = "Головна";
+    var categories = ViewBag.Categories as IEnumerable<BusinessLogic.Entities.Category>;
+}
+
+<div class="homepage-container">
+
+    <section class="hero-banner text-center">
+        <h1>Ласкаво просимо до нашого інтернет-магазину!</h1>
+        <p>Знайдіть найкращі товари за вигідними цінами</p>
+        <a asp-controller="Catalog" asp-action="Catalog" class="btn btn-primary">Перейти до каталогу</a>
+    </section>
+
+
+    @if (categories != null && categories.Any())
+    {
+        <section class="categories-section">
+            <h2>Популярні категорії</h2>
+            <div class="categories-container">
+                @foreach (var cat in categories)
+                {
+                    <div class="category-card">
+                        <form asp-controller="Catalog" asp-action="FilterByCategory" method="get">
+                            <input type="hidden" name="id" value="@cat.Id" />
+                            <button type="submit" class="category-button">@cat.Name</button>
+                        </form>
+                    </div>
+
+                }
+            </div>
+        </section>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <section class="products-section">
+            <h2>Популярні товари</h2>
+            <div class="products-container">
+                @foreach (var product in Model.Take(6))
+                {
+                    <div class="product-card">
+                        <img src="@product.ImageUrl" alt="@product.Name" class="product-image"/>
+                        <h3>@product.Name</h3>
+                        <p>@product.Price ₴</p>
+                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@product.Id" class="btn btn-secondary">Деталі</a>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>
+
